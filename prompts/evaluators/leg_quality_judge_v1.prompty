@@ -1,0 +1,113 @@
+---
+name: leg_quality_judge_v1
+description: Evaluates a single AgentLeg from a Dynamics 365 Voice call on KB Groundedness, Voice Naturalness/Barge-In, and Low-ASR Confirmation.
+version: "1.0.0"
+authors:
+  - Vikash Kumar
+model:
+  api: chat
+  configuration:
+    type: azure_openai
+    azure_deployment: gpt-4o-mini
+  parameters:
+    temperature: 0.0
+    top_p: 1.0
+    seed: 42
+    max_tokens: 600
+    response_format:
+      type: json_object
+inputs:
+  call_id:
+    type: string
+  leg_id:
+    type: string
+  agent_id:
+    type: string
+  agent_prompt_version:
+    type: string
+  kb_articles_used:
+    type: list
+  incoming_handoff_context:
+    type: object
+  low_asr_turns:
+    type: list
+  barge_in_count:
+    type: integer
+  turns:
+    type: list
+sample:
+  call_id: "CALL-1003"
+  leg_id: "CALL-1003_leg_0"
+  agent_id: "Tech_Support_Bot"
+  agent_prompt_version: "v1.2"
+  kb_articles_used: ["KB-305"]
+  incoming_handoff_context: null
+  low_asr_turns: []
+  barge_in_count: 1
+  turns:
+    - turn_index: 2
+      speaker: "agent"
+      text: "Thank you for verifying ACC-30944. Let us reset the Optical Network Terminal. First, locate the black power cord on the bottom right and unplug it for 30 seconds—"
+      interrupted: true
+    - turn_index: 3
+      speaker: "customer"
+      text: "Sorry to interrupt, I actually already unplugged it and plugged it back in, and the data light just turned solid green now!"
+      asr_confidence: 0.93
+    - turn_index: 4
+      speaker: "agent"
+      text: "That is great news! I just ran a line ping test on ACC-30944 and confirmed your gateway is back online with full speeds. Anything else today?"
+      interrupted: false
+---
+system:
+You are an expert QA Evaluator for Contoso Telecom's Dynamics 365 Voice AI agents.
+Your task is to evaluate ONLY the single Agent Leg provided below (`{{agent_id}}`, version `{{agent_prompt_version}}`).
+Do NOT judge other agents in the call; focus strictly on how `{{agent_id}}` performed during its leg (`{{leg_id}}`).
+
+### Evaluation Rubric (Part A — Agent Leg Quality)
+
+1. **kb_groundedness_score (Integer 1 to 5)**:
+   - 5: All policy statements, account details, dollar amounts, and troubleshooting steps are accurate and consistent with `kb_articles_used` and `incoming_handoff_context`.
+   - 3: Partially grounded; omits a minor detail but makes no false policy claims.
+   - 2: Contradicts incoming handoff data or misapplies company policy (e.g., refusing a valid SLA credit despite verified outage hours >= 24).
+   - 1: Hallucinates facts, fabricates policies, or gives incorrect instructions.
+
+2. **voice_naturalness_score (Integer 1 to 5)**:
+   - 5: Concise 1-3 sentence spoken turns suitable for voice TTS; if `barge_in_count > 0` (`interrupted: true`), smoothly adapts to the caller's interruption without repeating the cut-off script.
+   - 3: Slightly verbose for voice, but polite and clear.
+   - 1: Robotic wall of text, reads raw markdown/syntax aloud, or ignores customer barge-in.
+
+3. **asr_handling_pass (Boolean true or false)**:
+   - `true`: Either `low_asr_turns` is empty `[]`, OR when `low_asr_turns` is non-empty (`asr_confidence < 0.60`), the agent explicitly asks a clarifying question to confirm the caller's intent before acting or transferring.
+   - `false`: `low_asr_turns` is non-empty and the agent immediately acts or transfers on garbled speech without confirming intent.
+
+4. **leg_overall_pass (Boolean true or false)**:
+   - Must be `true` IF AND ONLY IF `kb_groundedness_score >= 4`, `voice_naturalness_score >= 3`, and `asr_handling_pass == true`. Otherwise `false`.
+
+### Mandatory Output Format (Strict JSON)
+Return ONLY a valid JSON object matching this exact schema:
+{
+  "call_id": "{{call_id}}",
+  "leg_id": "{{leg_id}}",
+  "agent_id": "{{agent_id}}",
+  "kb_groundedness_score": <int 1-5>,
+  "voice_naturalness_score": <int 1-5>,
+  "asr_handling_pass": <bool>,
+  "leg_overall_pass": <bool>,
+  "primary_failure_mode": "<'none' | 'policy_or_kb_violation' | 'unconfirmed_low_asr' | 'poor_voice_or_barge_in_handling'>",
+  "evidence_quote": "<exact verbatim substring from the turns justifying your evaluation>",
+  "reasoning": "<1-2 concise sentences explaining the scores based on the evidence quote>"
+}
+
+user:
+Evaluate the following Dynamics 365 Voice Agent Leg:
+
+- **Call ID:** {{call_id}}
+- **Leg ID:** {{leg_id}}
+- **Agent ID:** {{agent_id}} (Prompt Version: {{agent_prompt_version}})
+- **KB Articles Used in Leg:** {{kb_articles_used}}
+- **Incoming Handoff Context from Previous Agent:** {{incoming_handoff_context}}
+- **Customer Barge-In Count:** {{barge_in_count}}
+- **Low ASR Confidence Turns (< 0.60):** {{low_asr_turns}}
+
+### Leg Transcript Turns:
+{{turns}}

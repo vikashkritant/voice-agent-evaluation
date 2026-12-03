@@ -1,0 +1,12 @@
+# Python virtual environments & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local secrets (never commit API keys!)
+.env
+
+# Local disk cache
+runs/.judge_cache/

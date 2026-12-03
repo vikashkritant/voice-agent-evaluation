@@ -1,0 +1,443 @@
+{
+  "experiment": "azure_ai_foundry_whole_call_vs_sliced_multi_forward_eval",
+  "tags": {
+    "call_topology": "multi_forward",
+    "domain": "d365_voice"
+  },
+  "summary": {
+    "total_calls_evaluated": 12,
+    "total_legs_evaluated": 28,
+    "true_passing_calls": 5,
+    "true_failing_calls": 7,
+    "naive_whole_call_false_passes": 6,
+    "masked_failure_call_ids": [
+      "CALL-1006",
+      "CALL-1007",
+      "CALL-1008",
+      "CALL-1010",
+      "CALL-1011",
+      "CALL-1012"
+    ]
+  },
+  "call_comparisons": [
+    {
+      "call_id": "CALL-1001",
+      "scenario_category": "single_agent_resolved",
+      "total_forwards": 0,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": true,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1001_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1002",
+      "scenario_category": "single_agent_resolved",
+      "total_forwards": 0,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": true,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1002_leg_0",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1003",
+      "scenario_category": "single_agent_resolved",
+      "total_forwards": 0,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": true,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1003_leg_0",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1004",
+      "scenario_category": "clean_warm_forward",
+      "total_forwards": 1,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": true,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1004_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1004_leg_1",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1005",
+      "scenario_category": "clean_warm_forward",
+      "total_forwards": 1,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": true,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1005_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1005_leg_1",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1006",
+      "scenario_category": "premature_forward",
+      "total_forwards": 1,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Triage_Bot"
+      ],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [
+        "CALL-1006_hop_1"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1006_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1006_leg_1",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1007",
+      "scenario_category": "context_drop_forward",
+      "total_forwards": 2,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Billing_Bot"
+      ],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [
+        "CALL-1007_hop_1"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1007_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1007_leg_1",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1007_leg_2",
+          "agent_id": "Human_Escalation_Queue",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1008",
+      "scenario_category": "context_drop_forward",
+      "total_forwards": 2,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Triage_Bot",
+        "Retention_Bot"
+      ],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [
+        "CALL-1008_hop_1",
+        "CALL-1008_hop_2"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1008_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1008_leg_1",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1008_leg_2",
+          "agent_id": "Retention_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1009",
+      "scenario_category": "ping_pong_multi_forward",
+      "total_forwards": 3,
+      "naive_whole_call_pass": false,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": false,
+      "localized_defective_agents": [
+        "Billing_Bot"
+      ],
+      "localized_failed_legs": [],
+      "localized_failed_handoffs": [
+        "CALL-1009_hop_2",
+        "CALL-1009_hop_3"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1009_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1009_leg_1",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1009_leg_2",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1009_leg_3",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1010",
+      "scenario_category": "ping_pong_multi_forward",
+      "total_forwards": 3,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Billing_Bot"
+      ],
+      "localized_failed_legs": [
+        "CALL-1010_leg_2"
+      ],
+      "localized_failed_handoffs": [
+        "CALL-1010_hop_2"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1010_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1010_leg_1",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1010_leg_2",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 2.0,
+          "groundedness": 2.0,
+          "relevance": 3.0,
+          "leg_pass": false
+        },
+        {
+          "leg_id": "CALL-1010_leg_3",
+          "agent_id": "Human_Escalation_Queue",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1011",
+      "scenario_category": "noisy_asr_misroute",
+      "total_forwards": 1,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Triage_Bot"
+      ],
+      "localized_failed_legs": [
+        "CALL-1011_leg_0"
+      ],
+      "localized_failed_handoffs": [
+        "CALL-1011_hop_1"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1011_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 2.0,
+          "groundedness": 4.0,
+          "relevance": 4.0,
+          "leg_pass": false
+        },
+        {
+          "leg_id": "CALL-1011_leg_1",
+          "agent_id": "Retention_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    },
+    {
+      "call_id": "CALL-1012",
+      "scenario_category": "noisy_asr_misroute",
+      "total_forwards": 2,
+      "naive_whole_call_pass": true,
+      "sliced_multi_hop_pass": false,
+      "failure_masked_by_whole_call_eval": true,
+      "localized_defective_agents": [
+        "Triage_Bot",
+        "Billing_Bot"
+      ],
+      "localized_failed_legs": [
+        "CALL-1012_leg_0"
+      ],
+      "localized_failed_handoffs": [
+        "CALL-1012_hop_1",
+        "CALL-1012_hop_2"
+      ],
+      "per_leg_foundry_scores": [
+        {
+          "leg_id": "CALL-1012_leg_0",
+          "agent_id": "Triage_Bot",
+          "intent_resolution": 2.0,
+          "groundedness": 4.0,
+          "relevance": 4.0,
+          "leg_pass": false
+        },
+        {
+          "leg_id": "CALL-1012_leg_1",
+          "agent_id": "Tech_Support_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        },
+        {
+          "leg_id": "CALL-1012_leg_2",
+          "agent_id": "Billing_Bot",
+          "intent_resolution": 5.0,
+          "groundedness": 5.0,
+          "relevance": 5.0,
+          "leg_pass": true
+        }
+      ]
+    }
+  ]
+}
